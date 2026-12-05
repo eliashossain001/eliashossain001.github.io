@@ -106,7 +106,7 @@ body.cw {
   .cw-card-art { grid-row: 1; } .cw-card-meta { grid-row: 2; } .cw-card h3 { grid-row: 3; }
   .cw-card-syn { grid-row: 4; } .cw-card .cw-themes { grid-row: 5; }
   .cw-card .cw-card-btn { grid-row: 6; align-self: end; justify-self: start; }
-  .cw-card-syn:last-of-type { margin-bottom: 30px; }
+  .cw-card-syn:has(+ .cw-card-btn) { margin-bottom: 30px; }   /* only when a chapter has no themes */
 }
 .cw-card-btn span { transition: transform .2s ease; }
 .cw-card:hover .cw-card-btn span { transform: translateX(4px); }   /* hover: arrow nudges; button keeps its fill so all cards look alike */

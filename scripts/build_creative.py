@@ -32,7 +32,7 @@ ASSETS = ROOT / "assets" / "creative"
 SITE = "https://eliashossain001.github.io"
 FONT = ROOT / "scripts" / "fonts" / "CormorantGaramond[wght].ttf"
 FONT_IT = ROOT / "scripts" / "fonts" / "CormorantGaramond-Italic[wght].ttf"
-ASSET_VERSION = "13"  # bump to bust caches of creative.css / reader.js
+ASSET_VERSION = "14"  # bump to bust caches of creative.css / reader.js
 WIDTHS = (1080, 2160)
 
 e = html.escape

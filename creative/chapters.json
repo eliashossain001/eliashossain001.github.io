@@ -1,0 +1,55 @@
+{
+  "series": {
+    "title": "The Quiet Philosophy of Being Human",
+    "creator": "Elias Hossain",
+    "tagline": "Stories about the questions that make us human.",
+    "description": "An independent series of philosophical graphic narratives exploring identity, memory, consciousness, uncertainty, and the quiet contradictions of human existence.",
+    "copyright": "© 2026 Elias Hossain. All rights reserved. The story and artwork may not be reproduced without permission.",
+    "more_to_come": "More chapters to come."
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "title": "The Museum of Unlived Lives",
+      "slug": "the-museum-of-unlived-lives",
+      "status": "published",
+      "published": "2026-12-04",
+      "synopsis": "A man discovers a mysterious museum containing the lives he could have lived. As he wanders through its galleries, he confronts the weight of his choices, the beauty of unrealized possibilities, and the uncertainty of a future yet to be written.",
+      "themes": ["Identity", "Regret", "Choices", "Possibility", "Human existence"],
+      "credits": "",
+      "author_note": "",
+      "closing_question": "If you could see all the lives you could have lived, would you still choose the one you're living now?",
+      "cover": {
+        "from_page": 1,
+        "box": [300, 0, 1900, 800],
+        "alt": "A lone figure with an umbrella crosses a rain-soaked street at night, seen from high above between tall buildings."
+      },
+      "pages": [
+        {
+          "source": "page_01.png",
+          "alt": "Rain falls on a dark city seen from above. A letter is pushed through a mail slot. A bearded man under an umbrella walks down a narrow alley toward a doorway that has appeared overnight. He says: “…That wasn't there yesterday.” His wristwatch is scratched. An old caretaker at the door says: “Come in. Wipe your feet.”"
+        },
+        {
+          "source": "page_02.png",
+          "alt": "A vast vaulted gallery. The man asks: “How much is it?” The caretaker answers: “Nothing. It's all yours. We close when you leave.” Framed paintings show other lives: a family meal labelled “Did not get on the train”, an old man asking “…Abbu?”, a girl at a refrigerator labelled “Called her back”, and a couple in a frame. The caretaker says: “Please don't touch the paintings.”"
+        },
+        {
+          "source": "page_03.png",
+          "alt": "A long corridor of portraits. One shows the man in a suit, labelled “Said yes to everything”. A row of empty seats is labelled “Reserved”. Another shows him long-haired and bearded in a sweater, labelled “Said no to everything”, with a sealed envelope at his feet. A close-up of the man, tears on his face."
+        },
+        {
+          "source": "page_04.png",
+          "alt": "A huge circular rotunda lined with galleries. The man asks: “Which one was right?” The caretaker replies: “Couldn't tell you. I don't look at them anymore.” Close-ups of his hands and wristwatch, a dropped ring on the tiled floor, and an empty glowing frame beside silhouetted faces."
+        },
+        {
+          "source": "page_05.png",
+          "alt": "A gilded painting of a young man at a desk, labelled “Got on the train”, watched by several older versions of the man. They say: “He actually got on that train.” “His evenings are his own.” “Nobody stops him in the street.” “He still wants things.” A close-up of the man crying."
+        },
+        {
+          "source": "page_06.png",
+          "alt": "The man points at an empty frame: “And this one?” The caretaker answers: “Hasn't been painted.” His hand on the door handle, the scratched watch, a hand holding the letter. He walks out across the rooftops toward the sunrise over the city."
+        }
+      ]
+    }
+  ]
+}

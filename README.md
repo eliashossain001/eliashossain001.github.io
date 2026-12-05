@@ -13,13 +13,14 @@ It shares nothing with the academic pages except the nav link, so editing one ne
 | `assets/creative/<slug>/` | Generated: `pNN-1080.webp` / `pNN-2160.webp`, `cover-*.webp`, `og.jpg` |
 | `creative/index.html`, `creative/comics/<slug>/index.html` | Generated: do not edit by hand |
 
-### Publishing a new chapter (e.g. Chapter 02)
+### Publishing a new chapter
 
 1. Put the finished, lettered master pages (PNG/JPG, ideally 2160 px wide or more) in any folder.
-2. Add an entry to `chapters` in `creative/chapters.json`. Copy Chapter 01's entry and change:
-   `number`, `title`, `slug` (URL-safe, e.g. `the-next-title`), `published` (YYYY-MM-DD), `synopsis`,
+2. Add an entry to `chapters` in `creative/chapters.json`. Copy an existing entry and change:
+   `number` (the chapter's place in the series, not its publication order; renumbering is safe, slugs and URLs don't change), `title`, `slug` (URL-safe, e.g. `the-next-title`), `published` (YYYY-MM-DD), `synopsis`,
    `themes`, optional `author_note` / `closing_question` (shown on the end card; leave `""` to hide),
-   `cover` (`{"file": "cover.png"}` for a dedicated cover, or `{"from_page": 1, "box": [x0, y0, x1, y1]}` to crop a page),
+   `cover` (the landing card shows the whole cover page in a 3:4 frame: `{"file": "cover.png"}` for a separate cover file,
+   or `{"from_page": 1}` to use a page; optional `"box": [x0, y0, x1, y1]` crops the wide share image),
    and `pages`: one `{"source": "<file name>", "alt": "<description incl. dialogue>"}` per page, **in reading order**.
    Set `"status": "draft"` to build it without linking it anywhere; `"published"` to show it.
 3. Optimise the artwork and render the pages (needs Pillow):
@@ -30,8 +31,10 @@ It shares nothing with the academic pages except the nav link, so editing one ne
 4. Preview: `python3 -m http.server 8123 --directory .` → `http://127.0.0.1:8123/creative/`.
 5. Commit `creative/`, `assets/creative/` and `chapters.json`, then push `main` (GitHub Pages serves it directly).
 
-The landing page always features the newest published chapter, lists all chapters once there is more than one,
-and the end card of each chapter links to the next. If you change `creative.css` or `reader.js`, bump
+The landing page shows every published chapter as an equal cover card in series order ("The Chapters", with an
+automatic published-chapter count; 1, 2 or 3 columns depending on how many there are), followed by the series'
+`closing` line. Each chapter's end card links to the next and previous chapter. Every build also refreshes the share
+images, which print the chapter number. If you change `creative.css` or `reader.js`, bump
 `ASSET_VERSION` in the script and rebuild so browsers fetch the new files.
 
 ### Reader

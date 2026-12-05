@@ -5,23 +5,105 @@
     "tagline": "Stories about the questions that make us human.",
     "description": "An independent series of philosophical graphic narratives exploring identity, memory, consciousness, uncertainty, and the quiet contradictions of human existence.",
     "copyright": "© 2026 Elias Hossain. All rights reserved. The story and artwork may not be reproduced without permission.",
+    "closing": "Every chapter begins with a question. Not every question ends with an answer.",
     "more_to_come": "More chapters to come."
   },
   "chapters": [
     {
       "number": 1,
+      "title": "The Man Who Sold His Time",
+      "slug": "the-man-who-sold-his-time",
+      "status": "published",
+      "published": "2026-12-04",
+      "synopsis": "Theo Hale joins a law firm that sells hours, six minutes at a time. He spends four decades billing them, certain that at fifty he will buy back his family's Sundays. By the time he stops, the people he was saving them for have stopped waiting.",
+      "themes": [
+        "Time",
+        "Work",
+        "Opportunity cost",
+        "Hedonic adaptation",
+        "Family"
+      ],
+      "credits": "",
+      "author_note": "",
+      "closing_question": "",
+      "cover": {
+        "from_page": 1,
+        "box": [
+          0,
+          50,
+          783,
+          441
+        ],
+        "alt": "An old man with white hair and beard, in a dark blue coat, sits by a tall window at dusk."
+      },
+      "pages": [
+        {
+          "source": "page_01.png",
+          "alt": "Cover. An old man with white hair and beard, in a dark blue coat, sits by a tall window at dusk. Above: “A graphic story in ten pages.” Title: “The Man Who Sold His Time.” Tagline: “He spent his life earning a fortune. He was paying with something worth more.” By Elias Hossain."
+        },
+        {
+          "source": "page_02.png",
+          "alt": "Prologue, The Rate. Caption: “Autumn, 1984. Theo Hale is twenty-four, in a suit borrowed from his cousin.” In a corner office at sunset, a senior partner asks: “Do you know what we sell here, Mr. Hale?” Theo answers: “Legal advice, sir.” The old partner, turning an hourglass, replies: “We sell hours. Advice is simply what happens inside them.” Caption: “They billed in tenths: six minutes each. A day holds two hundred and forty.”"
+        },
+        {
+          "source": "page_03.png",
+          "alt": "I, The Exchange Rate. Hands sign a contract beside a clock. Caption: “His father drove a bus for nine dollars an hour. Theo swore he would never be paid by the hour. Instead, he was paid by the tenth.” At home by a fire and a record player, a red-haired woman says: “You checked the time. It's eleven minutes, Theo. It's always been eleven minutes.” Theo: “I was just seeing how long it is.”"
+        },
+        {
+          "source": "page_04.png",
+          "alt": "II, The Moving Finish Line. Theo writes late at night by a desk lamp. Caption: “Fifty. At fifty I stop. Then every Sunday is hers.” Caption: “Partner at thirty-four. A million by thirty-eight. It looked like a summit. Within a season it felt like the floor.” Label: Hedonic adaptation. Men in suits raise champagne by a lake house: “To the lake!”"
+        },
+        {
+          "source": "page_05.png",
+          "alt": "II, The Moving Finish Line. A man stands at a wall of windows at sunset. Caption: “The house got bigger. So did the windows.” A red-haired girl plays piano on stage. Caption: “Nora's first recital. Eleven minutes.” Theo bends over papers in a boardroom. Caption: “His phone buzzed three times on the table. He let it.” Caption: “A deal had a fee. A missed recital never sent an invoice.” Label: Opportunity cost."
+        },
+        {
+          "source": "page_06.png",
+          "alt": "III, The Invisible Invoice. A grey-haired Theo on the phone at his desk at night. Caption: “He turned fifty at his desk. He finished the call before he lit the candle.” Nora, now grown, sits alone at a kitchen table under a lamp. Caption: “The night he finally came home on time, Nora had set the table for two. She did not mean anything by it. That was the worst part.”"
+        },
+        {
+          "source": "page_07.png",
+          "alt": "IV, The Richest Poor Man. A red-haired woman in a long coat stands in the doorway beside a red suitcase: “I'm not angry, Theo. I need you to understand that. I just stopped waiting.” Caption: “He had a plan for their hurt. He would make it up to them. He had no plan for the day they stopped missing him.” An old Theo sits alone in a large kitchen. Caption: “Retired at sixty-four. Sixteen hours a day, none of them billed, and no one to share them.”"
+        },
+        {
+          "source": "page_08.png",
+          "alt": "V, The Final Transaction. Old Theo on the phone at a window hears Nora say: “Dad, it's insane right now. After the quarter, okay?” Caption: “He heard his own voice. Nora billed in tenths too.” He visits her office: “I'm not here to buy anything. I just want to waste an hour with you.” Theo and Nora share coffee at a table. A timesheet on her desk reads: Matter: none. Hours: 1.0. Billable: No. Description: Dad."
+        },
+        {
+          "source": "page_09.png",
+          "alt": "What the ledger left out. Old hands wearing a wristwatch. Heading: “The Invoice, Itemized.” One, Opportunity cost: “Every choice has a price on one side and silence on the other. The recital never sent a bill.” Two, Hedonic adaptation: “Each raise felt like a summit, then like the floor. In time, so did an empty chair.” Three, Time affluence: “Feeling you have enough time predicts happiness. Hours alone, without purpose, do not.” Quote: “We are not poor in days, but wasteful of them.” Seneca, On the Shortness of Life."
+        },
+        {
+          "source": "page_10.png",
+          "alt": "An hourglass on a windowsill in golden light. Text: “You know what an hour of your time is worth to someone else. The harder number is what you would ask in exchange for the next ordinary hour with the person you love most, and whether you have already accepted less.” The End."
+        }
+      ]
+    },
+    {
+      "number": 2,
       "title": "The Museum of Unlived Lives",
       "slug": "the-museum-of-unlived-lives",
       "status": "published",
       "published": "2026-12-04",
       "synopsis": "A man discovers a mysterious museum containing the lives he could have lived. As he wanders through its galleries, he confronts the weight of his choices, the beauty of unrealized possibilities, and the uncertainty of a future yet to be written.",
-      "themes": ["Identity", "Regret", "Choices", "Possibility", "Human existence"],
+      "themes": [
+        "Identity",
+        "Regret",
+        "Choices",
+        "Possibility",
+        "Human existence"
+      ],
       "credits": "",
       "author_note": "",
       "closing_question": "If you could see all the lives you could have lived, would you still choose the one you're living now?",
       "cover": {
         "from_page": 1,
-        "box": [300, 0, 1900, 800],
+        "box": [
+          300,
+          0,
+          1900,
+          800
+        ],
         "alt": "A lone figure with an umbrella crosses a rain-soaked street at night, seen from high above between tall buildings."
       },
       "pages": [

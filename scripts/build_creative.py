@@ -32,7 +32,7 @@ ASSETS = ROOT / "assets" / "creative"
 SITE = "https://eliashossain001.github.io"
 FONT = ROOT / "scripts" / "fonts" / "CormorantGaramond[wght].ttf"
 FONT_IT = ROOT / "scripts" / "fonts" / "CormorantGaramond-Italic[wght].ttf"
-ASSET_VERSION = "4"  # bump to bust caches of creative.css / reader.js
+ASSET_VERSION = "8"  # bump to bust caches of creative.css / reader.js
 WIDTHS = (1080, 2160)
 
 e = html.escape
@@ -89,8 +89,11 @@ def page_files(ch: dict) -> list[dict]:
         if not big.exists():
             sys.exit(f"missing {big.relative_to(ROOT)}: run --import {ch['slug']} <dir> first")
         w, h = webp_size(big)
+        sw = webp_size(ASSETS / ch["slug"] / f"{stem}-{WIDTHS[0]}.webp")[0]
         base = f"/assets/creative/{ch['slug']}/{stem}"
-        out.append({"n": i, "alt": p.get("alt", ""), "w": w, "h": h,
+        srcset = (f"{base}-{WIDTHS[0]}.webp {sw}w, {base}-{WIDTHS[1]}.webp {w}w" if sw < w
+                  else f"{base}-{WIDTHS[0]}.webp {sw}w")   # small master: one real size only
+        out.append({"n": i, "alt": p.get("alt", ""), "w": w, "h": h, "srcset": srcset,
                     "small": f"{base}-{WIDTHS[0]}.webp", "large": f"{base}-{WIDTHS[1]}.webp",
                     "thumb": f"{base}-thumb.webp"})
     return out
@@ -120,18 +123,38 @@ def import_art(data: dict, slug: str, src: Path) -> None:
 
     cov = ch.get("cover", {})
     if cov.get("file"):
-        art = Image.open(src / cov["file"]).convert("RGB")
+        full = Image.open(src / cov["file"]).convert("RGB")
     else:
-        art = Image.open(src / ch["pages"][cov.get("from_page", 1) - 1]["source"]).convert("RGB")
-        if cov.get("box"):
-            art = art.crop(tuple(cov["box"]))
+        full = Image.open(src / ch["pages"][cov.get("from_page", 1) - 1]["source"]).convert("RGB")
+    # card: the whole cover page, untouched (the landing grid shows it in a 3:4 frame)
+    for w in (600, 1200):
+        tw = min(w, full.width)
+        full.resize((tw, round(full.height * tw / full.width)), Image.LANCZOS).save(
+            out / f"card-{w}.webp", "WEBP", quality=88, method=6)
+    # wide crop used for the share image
+    art = full.crop(tuple(cov["box"])) if cov.get("box") else full
     for w in (800, 1600):
         tw = min(w, art.width)
         art.resize((tw, round(art.height * tw / art.width)), Image.LANCZOS).save(
             out / f"cover-{w}.webp", "WEBP", quality=88, method=6)
-    og_card(art, out / "og.jpg", kicker=data["series"]["title"].upper(),
-            line=f"Chapter {num(ch)}", title=ch["title"], byline=data["series"]["creator"])
-    print(f"  cover + og.jpg written to {out.relative_to(ROOT)}")
+    print(f"  card, cover written to {out.relative_to(ROOT)}")
+
+
+def share_images(data: dict) -> None:
+    """Share cards carry the chapter number, so rebuild them on every build."""
+    try:
+        from PIL import Image
+    except ImportError:
+        print("  (Pillow not installed: share images not refreshed)")
+        return
+    for ch in published(data):
+        src = ASSETS / ch["slug"] / "cover-1600.webp"
+        if src.exists():
+            og_card(Image.open(src).convert("RGB"), ASSETS / ch["slug"] / "og.jpg",
+                    kicker=data["series"]["title"].upper(), line=f"Chapter {num(ch)}",
+                    title=ch["title"], byline=data["series"]["creator"])
+    series_og(data)
+    print("  share images refreshed")
 
 
 def og_card(art, dest: Path, kicker: str, line: str, title: str, byline: str) -> None:
@@ -190,8 +213,8 @@ def series_og(data: dict) -> None:
         return
     from PIL import Image
 
-    latest = pubs[-1]
-    art = Image.open(ASSETS / latest["slug"] / "cover-1600.webp").convert("RGB")
+    lead = pubs[0]   # the series' first chapter fronts the series card
+    art = Image.open(ASSETS / lead["slug"] / "cover-1600.webp").convert("RGB")
     s = data["series"]
     og_card(art, ASSETS / "og-series.jpg", kicker="CREATIVE WORKS", line=s["tagline"],
             title=s["title"], byline=s["creator"])
@@ -234,7 +257,7 @@ def site_bar(current_series: bool) -> str:
             else '<a class="cw-mark" href="/creative/">Creative Works</a>')
     return f"""<header class="cw-bar">
   {mark}
-  <a class="cw-home" href="/">Elias Hossain <span aria-hidden="true">&middot;</span> Academic site</a>
+  <a class="cw-home" href="/"><span class="cw-home-n">Elias Hossain <span aria-hidden="true">&middot;</span> </span>Academic site</a>
 </header>
 """
 
@@ -254,6 +277,17 @@ def themes(ch: dict) -> str:
     return f'<ul class="cw-themes" aria-label="Themes">{items}</ul>'
 
 
+def card_img(ch: dict) -> dict:
+    base = f"/assets/creative/{ch['slug']}"
+    big = ASSETS / ch["slug"] / "card-1200.webp"
+    if not big.exists():
+        sys.exit(f"missing {big.relative_to(ROOT)}: run --import {ch['slug']} <dir> first")
+    w, h = webp_size(big)
+    sw = webp_size(ASSETS / ch["slug"] / "card-600.webp")[0]
+    srcset = f"{base}/card-600.webp {sw}w" + (f", {base}/card-1200.webp {w}w" if sw < w else "")
+    return {"src": f"{base}/card-600.webp", "srcset": srcset, "w": w, "h": h}
+
+
 def render_series(data: dict) -> str:
     s, pubs = data["series"], published(data)
     url = f"{SITE}/creative/"
@@ -270,34 +304,46 @@ def render_series(data: dict) -> str:
 </section>
 """)
     if pubs:
-        f = pubs[-1]
-        link = f"/creative/comics/{f['slug']}/"
-        base = f"/assets/creative/{f['slug']}"
-        cov = f.get("cover", {})
-        out.append(f"""<section class="cw-chapters" aria-labelledby="latest-h">
-  <h2 id="latest-h" class="cw-section-h">{'Latest chapter' if len(pubs) > 1 else 'Chapter'}</h2>
-  <article class="cw-feature">
-    <a class="cw-feature-art" href="{link}" tabindex="-1" aria-hidden="true">
-      <img src="{base}/cover-1600.webp" srcset="{base}/cover-800.webp 800w, {base}/cover-1600.webp 1600w"
-           sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="800" alt="{e(cov.get('alt', ''))}" />
-    </a>
-    <div class="cw-feature-text">
-      <p class="cw-eyebrow">Chapter {num(f)} <span aria-hidden="true">&middot;</span> {nice_date(f['published'])} <span aria-hidden="true">&middot;</span> {len(f['pages'])} pages</p>
-      <h3><a href="{link}">{e(f['title'])}</a></h3>
-      <p class="cw-synopsis">{e(f['synopsis'])}</p>
-      {themes(f)}
-      <a class="cw-btn" href="{link}">Read Chapter {num(f)} <span aria-hidden="true">&rarr;</span></a>
+        k = len(pubs)
+        count = f"{k} chapter{'s' if k != 1 else ''} published"
+        cards = []
+        for idx, ch in enumerate(pubs):
+            link = f"/creative/comics/{ch['slug']}/"
+            img = card_img(ch)
+            cov = ch.get("cover", {})
+            n = len(ch["pages"])
+            cards.append(f"""  <li class="cw-card">
+    <div class="cw-card-art">
+      <img src="{img['src']}" srcset="{img['srcset']}" sizes="(max-width: 760px) 92vw, 540px"
+           width="{img['w']}" height="{img['h']}" alt="{e(cov.get('alt', ''))}" {'loading="lazy" ' if idx >= 2 else ''}decoding="async" />
     </div>
-  </article>
+    <div class="cw-card-body">
+      <p class="cw-card-meta"><span class="cw-card-n">Chapter {num(ch)}</span><span>{n} pages</span></p>
+      <h3><a class="cw-card-link" href="{link}"><span class="cw-vh">Read Chapter {num(ch)}: </span>{e(ch['title'])}</a></h3>
+      <p class="cw-card-syn">{e(ch['synopsis'])}</p>
+      {themes(ch)}
+      <span class="cw-btn cw-card-btn" aria-hidden="true">Read Chapter {num(ch)} <span>&rarr;</span></span>
+    </div>
+  </li>
 """)
-        if len(pubs) > 1:
-            rows = "".join(
-                f'<li><a href="/creative/comics/{c["slug"]}/"><span class="cw-n">{num(c)}</span>'
-                f'<span class="cw-t">{e(c["title"])}</span><span class="cw-d">{nice_date(c["published"])}</span></a></li>'
-                for c in pubs)
-            out.append(f'  <h2 class="cw-section-h">All chapters</h2>\n  <ol class="cw-list">{rows}</ol>\n')
-        out.append(f'  <p class="cw-more">{e(s["more_to_come"])}</p>\n</section>\n')
-    out.append("</main>\n")
+        cols = "cw-grid-3" if k >= 3 else "cw-grid-2" if k == 2 else "cw-grid-1"
+        out.append(f"""<section class="cw-chapters" aria-labelledby="chapters-h">
+  <header class="cw-chapters-head">
+    <h2 id="chapters-h">The Chapters</h2>
+    <p class="cw-count">{count}</p>
+  </header>
+  <ol class="cw-grid {cols}">
+{''.join(cards)}  </ol>
+</section>
+""")
+    closing = s.get("closing", "")
+    out.append(f"""<section class="cw-closing" aria-label="Closing">
+  {f'<p class="cw-closing-q">{e(closing)}</p>' if closing else ''}
+  <p class="cw-more">{e(s['more_to_come'])}</p>
+  <p class="cw-byline">A series by {e(s['creator'])}</p>
+</section>
+</main>
+""")
     out.append(footer(data))
     out.append("</body>\n</html>\n")
     return "".join(out)
@@ -351,7 +397,7 @@ def render_chapter(data: dict, ch: dict, nxt: dict | None, prv: dict | None) -> 
     for p in pages:
         eager = 'fetchpriority="high"' if p["n"] == 1 else 'loading="lazy"'
         out.append(f"""<figure class="rd-page" data-slide="{p['n']}" id="page-{p['n']}">
-  <img src="{p['small']}" srcset="{p['small']} {WIDTHS[0]}w, {p['large']} {WIDTHS[1]}w"
+  <img src="{p['small']}" srcset="{p['srcset']}"
        sizes="(max-width: 960px) 100vw, 900px" width="{p['w']}" height="{p['h']}"
        alt="Page {p['n']} of {n}. {e(p['alt'])}" decoding="async" {eager} draggable="false" />
 </figure>
@@ -448,8 +494,8 @@ def main() -> None:
     data = load()
     if a.imp:
         import_art(data, a.imp[0], Path(a.imp[1]).expanduser())
-        series_og(data)
     build(data)
+    share_images(data)
 
 
 if __name__ == "__main__":

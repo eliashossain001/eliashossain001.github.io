@@ -63,43 +63,59 @@ body.cw {
 .cw-chapters-head h2 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(32px, 3.4vw, 44px); letter-spacing: -.005em; }
 .cw-count { margin: 0; color: var(--dim); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; }
 
-/* the collection: equal book covers, the newest gets no extra weight */
-.cw-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 72px 56px; }
-.cw-grid-1 { grid-template-columns: minmax(0, 520px); justify-content: center; }
-.cw-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cw-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 40px; }
+/* the collection: equal book covers, the newest gets no extra weight.
+   Each card spans six rows of the grid and shares them with its neighbours (subgrid), so the cover, the
+   number/page line, title, synopsis, themes and button all start on the same line across a row, however long
+   any chapter's text is. New chapters need no CSS: the grid adds rows as cards arrive. */
+.cw-grid {
+  --cols: 3; --col-gap: 40px; --row-gap: 72px;
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--row-gap);
+}
+.cw-grid-1 { --cols: 1; grid-template-columns: minmax(0, 460px); justify-content: center; }
+.cw-grid-2 { --cols: 2; --col-gap: 56px; }
 .cw-card { position: relative; display: flex; flex-direction: column; }
-.cw-card-art {
-  aspect-ratio: 3 / 4; overflow: hidden; background: #151514;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 30px 60px -30px rgba(0, 0, 0, .9);
-}
+.cw-card-art { aspect-ratio: 4 / 5; display: flex; align-items: flex-end; justify-content: flex-start; }   /* covers share the text's left edge and a common baseline */
 .cw-card-art img {
-  display: block; width: 100%; height: 100%; object-fit: cover; object-position: center;
-  transition: transform 1.2s var(--ease);
+  display: block; max-width: 100%; max-height: 100%; width: auto; height: auto;   /* the whole cover, never cropped or stretched */
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 30px 60px -30px rgba(0, 0, 0, .9);
+  transition: transform 1.2s var(--ease); transform-origin: left bottom;
 }
-.cw-card:hover .cw-card-art img { transform: scale(1.02); }
-.cw-card-body { flex: 1; display: flex; flex-direction: column; padding-top: 28px; }
+.cw-card:hover .cw-card-art img { transform: scale(1.015); }
+.cw-card-body { flex: 1; display: flex; flex-direction: column; }
 .cw-card-meta {
-  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0;
+  display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 0;
   color: var(--dim); font-size: 12px; letter-spacing: .16em; text-transform: uppercase;
 }
 .cw-card-n { color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 22px; letter-spacing: 0; text-transform: none; }
-.cw-card h3 { margin: 10px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.08; }
+.cw-card h3 { margin: 10px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.08; text-wrap: balance; }
 .cw-card-link { text-decoration: none; }
 .cw-card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }   /* whole card is the link */
 .cw-card-link:focus-visible { outline: none; }
 .cw-card:focus-within { outline: 1px solid var(--ink); outline-offset: 14px; }
-.cw-card-syn { margin: 16px 0 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; }
-.cw-card .cw-themes { margin-bottom: 30px; }
+.cw-card-syn { margin: 16px 0 0; padding-bottom: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.75; }
+.cw-card .cw-themes { margin: 20px 0 30px; align-content: flex-start; }
 .cw-card .cw-themes li { font-size: 17px; }
-.cw-card-btn { margin-top: auto; align-self: flex-start; }
-.cw-card:hover .cw-card-btn { background: transparent; color: var(--ink) !important; }
+.cw-card .cw-card-btn { margin-top: auto; align-self: flex-start; }   /* fallback: pinned to the card's foot */
+@supports (grid-template-rows: subgrid) {
+  .cw-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+  .cw-grid { row-gap: 0; }
+  .cw-card { padding-bottom: var(--row-gap); }
+  .cw-card-body { display: contents; }
+  /* fixed rows, so a chapter without themes still puts its button on the shared line */
+  .cw-card-art { grid-row: 1; } .cw-card-meta { grid-row: 2; } .cw-card h3 { grid-row: 3; }
+  .cw-card-syn { grid-row: 4; } .cw-card .cw-themes { grid-row: 5; }
+  .cw-card .cw-card-btn { grid-row: 6; align-self: end; justify-self: start; }
+  .cw-card-syn:last-of-type { margin-bottom: 30px; }
+}
+.cw-card-btn span { transition: transform .2s ease; }
+.cw-card:hover .cw-card-btn span { transform: translateX(4px); }   /* hover: arrow nudges; button keeps its fill so all cards look alike */
 .cw-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 .cw-synopsis { margin: 20px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.75; }
-.cw-themes { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 20px 0 0; padding: 0; list-style: none; }
+.cw-themes { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 20px 0 0; padding: 0; list-style: none; }
 .cw-themes li { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--dim); white-space: nowrap; }
-.cw-themes li:not(:last-child)::after { content: '·'; margin-left: 16px; font-style: normal; }
+.cw-themes li:not(:last-child)::after { content: ','; margin-right: .42em; }   /* commas wrap cleanly; dots dangled at line ends */
 .cw-btn {
   display: inline-flex; align-items: center; gap: 10px; margin-top: 30px;
   padding: 13px 22px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg) !important;
@@ -127,13 +143,13 @@ body.cw {
 .cw-foot p { margin: 0; }
 
 @media (max-width: 520px) { .cw-home-n { display: none; } }
-@media (max-width: 1100px) { .cw-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1100px) { .cw-grid-3 { --cols: 2; --col-gap: 40px; } }
+@media (max-width: 640px) { .cw-grid-2, .cw-grid-3 { --cols: 1; --row-gap: 64px; } }
 @media (max-width: 860px) {
   .cw-bar { padding: 18px 20px; font-size: 11.5px; }
   .cw-hero { padding: 64px 22px 48px; }
   .cw-chapters { padding: 0 20px 16px; }
   .cw-chapters-head { flex-direction: column; gap: 8px; margin-bottom: 32px; padding-top: 24px; }
-  .cw-grid-2, .cw-grid-3 { grid-template-columns: minmax(0, 1fr); gap: 64px; }
   .cw-closing { padding: 88px 22px 16px; }
   .cw-foot { padding: 24px 20px 40px; }
 }

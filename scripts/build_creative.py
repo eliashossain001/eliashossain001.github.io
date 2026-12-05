@@ -32,7 +32,7 @@ ASSETS = ROOT / "assets" / "creative"
 SITE = "https://eliashossain001.github.io"
 FONT = ROOT / "scripts" / "fonts" / "CormorantGaramond[wght].ttf"
 FONT_IT = ROOT / "scripts" / "fonts" / "CormorantGaramond-Italic[wght].ttf"
-ASSET_VERSION = "8"  # bump to bust caches of creative.css / reader.js
+ASSET_VERSION = "10"  # bump to bust caches of creative.css / reader.js
 WIDTHS = (1080, 2160)
 
 e = html.escape
@@ -79,6 +79,32 @@ def webp_size(path: Path) -> tuple[int, int]:
     if kind == b"VP8X":
         return int.from_bytes(b[24:27], "little") + 1, int.from_bytes(b[27:30], "little") + 1
     raise ValueError(f"unrecognised WebP: {path}")
+
+
+def jpeg_size(path: Path) -> tuple[int, int]:
+    """(width, height) of a baseline/progressive JPEG, standard library only."""
+    b = path.read_bytes()
+    i = 2
+    while i < len(b):
+        if b[i] != 0xFF:
+            i += 1
+            continue
+        m = b[i + 1]
+        if m in (0xC0, 0xC1, 0xC2):
+            h, w = struct.unpack(">HH", b[i + 5:i + 9])
+            return w, h
+        i += 2 + struct.unpack(">H", b[i + 2:i + 4])[0]
+    raise ValueError(f"no SOF marker in {path}")
+
+
+def share_image(ch: dict) -> dict:
+    """The chapter's social preview: its own poster when it has one, else the generated 1200x630 card."""
+    base = f"{SITE}/assets/creative/{ch['slug']}"
+    if ch.get("share"):
+        f = ASSETS / ch["slug"] / "og-poster.jpg"
+        w, h = jpeg_size(f)
+        return {"url": f"{base}/og-poster.jpg", "w": w, "h": h, "alt": ch["share"].get("alt", "")}
+    return {"url": f"{base}/og.jpg", "w": 1200, "h": 630, "alt": ch.get("cover", {}).get("alt", "")}
 
 
 def page_files(ch: dict) -> list[dict]:
@@ -138,6 +164,13 @@ def import_art(data: dict, slug: str, src: Path) -> None:
         art.resize((tw, round(art.height * tw / art.width)), Image.LANCZOS).save(
             out / f"cover-{w}.webp", "WEBP", quality=88, method=6)
     print(f"  card, cover written to {out.relative_to(ROOT)}")
+    if ch.get("share"):
+        poster = ImageOps.exif_transpose(Image.open(src / ch["share"]["file"])).convert("RGB")
+        poster.save(out / "facebook-teaser.webp", "WEBP", quality=92, method=6)   # full size, for download/sharing
+        tw = min(1200, poster.width)
+        poster.resize((tw, round(poster.height * tw / poster.width)), Image.LANCZOS).save(
+            out / "og-poster.jpg", "JPEG", quality=90, optimize=True, progressive=True)
+        print(f"  share poster written ({poster.width}x{poster.height})")
 
 
 def share_images(data: dict) -> None:
@@ -221,7 +254,8 @@ def series_og(data: dict) -> None:
 
 
 # ----------------------------------------------------------------- html ----
-def head(title: str, desc: str, url: str, image: str, og_type: str, extra: str = "") -> str:
+def head(title: str, desc: str, url: str, image: str, og_type: str, extra: str = "",
+         iw: int = 1200, ih: int = 630, ialt: str = "") -> str:
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -238,12 +272,14 @@ def head(title: str, desc: str, url: str, image: str, og_type: str, extra: str =
 <meta property="og:description" content="{e(desc)}" />
 <meta property="og:url" content="{e(url)}" />
 <meta property="og:image" content="{e(image)}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:width" content="{iw}" />
+<meta property="og:image:height" content="{ih}" />
+{f'<meta property="og:image:alt" content="{e(ialt)}" />' if ialt else ''}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="{e(title)}" />
 <meta name="twitter:description" content="{e(desc)}" />
 <meta name="twitter:image" content="{e(image)}" />
+{f'<meta name="twitter:image:alt" content="{e(ialt)}" />' if ialt else ''}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
@@ -292,7 +328,8 @@ def render_series(data: dict) -> str:
     s, pubs = data["series"], published(data)
     url = f"{SITE}/creative/"
     out = [head(f"{s['title']} · Creative Works · Elias Hossain", s["description"], url,
-                f"{SITE}/assets/creative/og-series.jpg", "website")]
+                f"{SITE}/assets/creative/og-series.jpg", "website",
+                ialt=f"{s['title']}, a graphic novel series by {s['creator']}.")]
     out.append('<body class="cw">\n<a class="cw-skip" href="#main">Skip to content</a>\n')
     out.append(site_bar(True))
     out.append(f"""<main id="main">
@@ -352,6 +389,10 @@ def render_series(data: dict) -> str:
 def render_chapter(data: dict, ch: dict, nxt: dict | None, prv: dict | None) -> str:
     s = data["series"]
     pages = page_files(ch)
+    share = share_image(ch)
+    cov = ch.get("cover", {})
+    has_cover = bool(cov.get("file"))
+    cover_attr = ' data-cover=""' if has_cover else ""
     n = len(pages)
     url = f"{SITE}/creative/comics/{ch['slug']}/"
     title = f"{ch['title']} · Chapter {num(ch)} · {s['title']}"
@@ -359,31 +400,38 @@ def render_chapter(data: dict, ch: dict, nxt: dict | None, prv: dict | None) -> 
         "@context": "https://schema.org", "@type": "ComicIssue",
         "name": ch["title"], "issueNumber": ch["number"], "url": url,
         "datePublished": ch["published"], "description": ch["synopsis"],
-        "numberOfPages": n, "image": f"{SITE}/assets/creative/{ch['slug']}/og.jpg",
+        "numberOfPages": n, "image": share["url"],
         "author": {"@type": "Person", "name": s["creator"], "url": f"{SITE}/"},
         "isPartOf": {"@type": "ComicSeries", "name": s["title"], "url": f"{SITE}/creative/"},
         "keywords": ", ".join(ch.get("themes", [])),
     }
+    if ch.get("genre"):
+        ld["genre"] = ch["genre"]
     extra = (f'<meta property="article:author" content="{e(s["creator"])}" />\n'
              f'<meta property="article:published_time" content="{ch["published"]}" />\n'
              f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
              f'<link rel="preload" as="image" href="{pages[0]["small"]}" />\n')
-    out = [head(title, ch["synopsis"], url, f"{SITE}/assets/creative/{ch['slug']}/og.jpg", "article", extra)]
+    out = [head(title, ch["synopsis"], url, share["url"], "article", extra, share["w"], share["h"], share["alt"])]
     out.append(f'<body class="cw cw-reading" data-slug="{e(ch["slug"])}" data-pages="{n}" '
-               f'data-title="{e(ch["title"])}" data-share-text="{e(ch["title"] + " · " + s["title"] + " by " + s["creator"])}">\n')
+               f'data-title="{e(ch["title"])}"{cover_attr} data-share-text="{e(ch["title"] + " · " + s["title"] + " by " + s["creator"])}">\n')
     out.append('<a class="cw-skip" href="#reader">Skip to the comic</a>\n')
     out.append(f"""<header class="rd-bar">
   <a class="rd-back" href="/creative/"><span aria-hidden="true">&larr;</span> <span class="rd-back-t">All chapters</span></a>
-  <p class="rd-title"><span class="rd-title-n">Chapter {num(ch)}</span><span class="rd-title-sep" aria-hidden="true">&middot;</span><span class="rd-title-t">{e(ch['title'])}</span></p>
+  <p class="rd-title"><span class="rd-title-s">{e(s['title'])}</span><span class="rd-title-sep rd-title-s" aria-hidden="true">&middot;</span><span class="rd-title-n">Chapter {num(ch)}</span><span class="rd-title-sep" aria-hidden="true">&middot;</span><span class="rd-title-t">{e(ch['title'])}</span></p>
   <span class="rd-bar-end" aria-hidden="true"></span>
 </header>
 """)
     note = ""
     if ch.get("author_note"):
         note = f'<div class="rd-note"><h2>Author&rsquo;s note</h2><p>{e(ch["author_note"])}</p></div>'
+    cover_fig = ""
+    if has_cover:
+        cw, chh = webp_size(ASSETS / ch["slug"] / "cover-1600.webp")
+        cover_fig = (f'<figure class="rd-cover"><img src="/assets/creative/{ch["slug"]}/cover-1600.webp" width="{cw}" height="{chh}" '
+                     f'alt="{e(cov.get("alt", ""))}" decoding="async" fetchpriority="high" draggable="false" /></figure>\n  ')
     out.append(f"""<main id="reader" class="rd" tabindex="-1" aria-label="{e(ch['title'])}, comic reader">
-<section class="rd-card rd-intro" data-slide="0" aria-labelledby="ch-title">
-  <div class="rd-card-in">
+<section class="rd-card rd-intro{' rd-has-cover' if has_cover else ''}" data-slide="0" aria-labelledby="ch-title">
+  {cover_fig}<div class="rd-card-in">
     <p class="cw-eyebrow">{e(s['title'])}</p>
     <p class="rd-chapter">Chapter {num(ch)}</p>
     <h1 id="ch-title">{e(ch['title'])}</h1>

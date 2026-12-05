@@ -132,6 +132,84 @@
           "alt": "The man points at an empty frame: “And this one?” The caretaker answers: “Hasn't been painted.” His hand on the door handle, the scratched watch, a hand holding the letter. He walks out across the rooftops toward the sunrise over the city."
         }
       ]
+    },
+    {
+      "number": 3,
+      "title": "The Funeral of a Man Who Was Still Alive",
+      "slug": "the-funeral-of-a-man-who-was-still-alive",
+      "status": "published",
+      "published": "2026-12-05",
+      "synopsis": "One morning, Rehan receives an invitation to his own funeral. When he attends, nobody recognizes him. As the mourners recount their memories, he encounters conflicting versions of the person he believed himself to be. A mysterious woman leads him toward a question more unsettling than death itself: how well can a person truly know who they are?",
+      "themes": [
+        "Identity",
+        "Memory",
+        "Self-perception",
+        "Intention",
+        "Human relationships",
+        "Consequences"
+      ],
+      "genre": "Psychological mystery and existential fiction",
+      "credits": "",
+      "author_note": "",
+      "closing_question": "If you could attend your own funeral, would you recognize the person everyone was mourning?",
+      "cover": {
+        "file": "cover.png",
+        "alt": "Cover. Seen from behind in a rain-soaked coat, Rehan stands at the open doors of a Gothic chapel. Down the candlelit aisle, mourners gather around a coffin beneath a shaft of light from a stained-glass window. Text: The Quiet Philosophy of Being Human. Chapter 03. The Funeral of a Man Who Was Still Alive. Elias Hossain."
+      },
+      "share": {
+        "file": "promotional/facebook-teaser.png",
+        "alt": "Teaser poster for Chapter 03. Rehan reads a black funeral invitation that carries his own photograph, then stands before a lit Gothic chapel in the rain. “One morning, a man received an invitation to his own funeral. The disturbing part was not that he was still alive.” The Funeral of a Man Who Was Still Alive, by Elias Hossain. Read the full chapter at eliashossain001.github.io."
+      },
+      "pages": [
+        {
+          "source": "pages/page-01.png",
+          "alt": "An ordinary rainy morning in the city. Rehan, in glasses, drinks coffee by the window. Captions: “It was an otherwise ordinary morning. Rain, a late start, and a to-do list that looked exactly like yesterday’s. Rehan had no reason to believe that today would be different. Until he found an envelope beneath his door.” He picks up a black envelope with a wax seal and opens it: “A funeral invitation…?” The card reads: “You are cordially invited to the funeral of Rehan Ahmed, 1992 – 2026. Date: Today. Time: 4:00 PM. Venue: St. Michael’s Chapel (Riverside Road).” A memorial note describes him as thoughtful, ambitious and curious. Close-up of his eyes: “But there was one problem. I was still alive.”"
+        },
+        {
+          "source": "pages/page-02.png",
+          "alt": "Rehan rereads the obituary. Captions: “The facts were accurate, even impressively so. Yet it felt strangely incomplete. It mentioned what he did, where he worked, and what he achieved. But not who he was. Not the mistakes. Not the contradictions. Not the parts he was still trying to figure out.” The obituary of Rehan Ahmed (1991 – 2026) and a service notice: “Today, 4:00 PM, St. Matthew’s Chapel.” He dials the inquiry number. “The phone rang only once.” A shadowed voice says: “We were wondering whether you would come.” Caption: “Before he could say anything, the call ended.”"
+        },
+        {
+          "source": "pages/page-03.png",
+          "alt": "Rehan arrives at an old Gothic chapel in the rain; a sign reads “In Memory of Rehan.” Inside he sees familiar faces: his former teacher, a college friend and a former colleague. “Sir… it’s me. Rehan.” “I’m sorry? Do we know each other?” “Hey… Arpita? It’s Rehan.” “Rehan? I think you’re mistaking me for someone else.” “We worked together at Vertex… remember?” “Vertex? No… I don’t think so.” Caption: “One by one, he tried. And one by one, he was met with polite confusion.” He sits at the back: “No one looked at him. No one recognized him. Yet the funeral was clearly his.”"
+        },
+        {
+          "source": "pages/page-04.png",
+          "alt": "A bearded man in glasses gives a eulogy: “I don’t know if Rehan ever remembered it. To him, it was probably a small thing… But for me, it changed everything. It was in college. I was new, from a small town, and my accent made me an easy target. One day, a group of seniors humiliated me in front of everyone…” In a sepia memory, young Rehan steps between them: “That’s enough. It’s not funny.” The speaker: “He didn’t give a speech. He didn’t make a scene. He just stood beside me. For the first time, I felt I belonged.” Rehan thinks: “That day…? I can’t even remember it. Was it really me?” Caption: “A moment I had long forgotten… A passing act of decency for me… Yet, for someone else, it was a turning point in life.”"
+        },
+        {
+          "source": "pages/page-05.png",
+          "alt": "Another mourner speaks at the lectern: “You said it was only a joke. I carried those words for years.” In a memory, young Rehan laughs with his arm around a hunched student. Rehan: “I never meant to hurt you.” The mourner: “That doesn’t mean I wasn’t hurt.” Rehan sits alone in the pews. Caption: “He had forgotten the kindness he gave. He had also forgotten the pain he caused.”"
+        },
+        {
+          "source": "pages/page-06.png",
+          "alt": "Caption: “The eulogies continued, and each one painted a different Rehan.” Mourners speak beside contradictory memories: “He was the kindest man I knew.” “He never cared about anyone.” “He gave me courage.” “He made me feel invisible.” A strip of six faces of Rehan: smiling, laughing, withdrawn, crying. Close-up of Rehan looking up. Caption: “How could one man live inside so many different memories?”"
+        },
+        {
+          "source": "pages/page-07.png",
+          "alt": "In the back pews, a dark-haired woman sits beside Rehan. Rehan: “None of them really knew me.” Woman: “And you did?” Rehan: “I’ve lived with myself my entire life.” Woman: “That wasn’t my question.”"
+        },
+        {
+          "source": "pages/page-08.png",
+          "alt": "Rehan: “Some of them misunderstood me.” The woman: “If someone misunderstands you, does that make their experience of you any less real?” Rehan: “They saw what they wanted to see.” Rehan’s face in a gilded mirror. The woman: “Perhaps. But you are not only what you intended to be.”"
+        },
+        {
+          "source": "pages/page-09.png",
+          "alt": "Watched by the woman, Rehan walks down the aisle to the coffin and rests his hand on its lid. He lifts it. Caption: “There was no body.” Inside lie photographs from every stage of his life, a boy, a student, a graduate, friends, and an antique gold-framed mirror reflecting his own face."
+        },
+        {
+          "source": "pages/page-10.png",
+          "alt": "Rehan stands over the open coffin of photographs and the mirror, the woman beside it. Rehan: “Then who are they burying?” Rehan: “Which version of me is real, then?” Woman: “The person you were certain you were.” Rehan looks into the mirror. Woman: “Perhaps none of them is complete. Including yours.”"
+        },
+        {
+          "source": "pages/page-11.png",
+          "alt": "Rehan: “How am I supposed to live if I cannot control how others remember me?” Woman: “You cannot rewrite every memory in which you exist. But you can decide what you do next.” Mourners file out through the chapel doors into the rain. Rehan lowers his head. Only her dark shawl remains on the pew. Rehan stands alone at the coffin. Caption: “When he looked back, she was gone.”"
+        },
+        {
+          "source": "pages/page-12.png",
+          "alt": "Page 12, The Morning After. Rehan wakes in bed. On the desk, coffee and his watch. Caption: “The invitation was gone.” He looks out the window: “He did not know whether the funeral had happened.” On a busy autumn street, he kneels to help an elderly man gather fallen apples. Rehan walks on into the crowd. Caption: “We spend our lives becoming someone, never knowing how many versions of us already exist in the memories of others.” Closing question: “If you could attend your own funeral, would you recognize the person everyone was mourning?”"
+        }
+      ]
     }
   ]
 }

@@ -158,8 +158,10 @@ body.cw-reading { --tb: 60px; overscroll-behavior-y: none; background: #080808; 
 }
 .rd-back:hover { color: var(--ink) !important; }
 .rd-title { margin: 0; display: flex; align-items: baseline; gap: 10px; min-width: 0; white-space: nowrap; }
-.rd-title-n { color: var(--dim); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; }
+.rd-title-n { flex-shrink: 0; color: var(--dim); font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; }
 .rd-title-sep { color: #5a5752; }
+.rd-title-s { color: var(--dim); font-family: var(--serif); font-style: italic; font-size: 15px; }
+@media (max-width: 1180px) { .rd-title-s { display: none; } }
 .rd-title-t { font-family: var(--serif); font-size: 20px; overflow: hidden; text-overflow: ellipsis; }
 
 /* ----------------------------------------------------------- toolbar ---- */
@@ -239,6 +241,14 @@ body.ui-hidden[data-mode="page"] { cursor: none; }
 /* ------------------------------------------------------------- cards ---- */
 .rd-card { display: grid; place-items: center; padding: calc(var(--bar) + 48px) 24px calc(var(--tb) + 48px); }
 .rd-card-in { max-width: 660px; text-align: center; }
+/* a chapter with its own cover shows it above the title card (not counted as a page) */
+.rd-cover { margin: 0 auto 40px; }
+.rd-cover img {
+  display: block; margin: 0 auto; width: auto; height: auto; max-width: min(100%, 620px);
+  max-height: calc(100vh - var(--bar) - var(--tb) - 40px); max-height: calc(100svh - var(--bar) - var(--tb) - 40px);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 24px 60px rgba(0, 0, 0, .55);
+}
+.rd-has-cover { padding-top: calc(var(--bar) + 20px); }
 .rd-chapter { margin: 0 0 10px; font-family: var(--serif); font-style: italic; font-size: 22px; color: var(--dim); }
 .rd-card h1 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(40px, 6vw, 70px); line-height: 1.04; }
 .rd-card .cw-themes { justify-content: center; }
@@ -285,6 +295,7 @@ body[data-mode="page"] { overflow: hidden; }
 }
 body.is-fs .rd[data-mode="page"] > .rd-page { padding: 0; }
 .rd[data-mode="page"] > .rd-intro { display: none !important; }
+.rd[data-mode="page"] > .rd-intro.rd-has-cover.is-current { display: grid !important; padding-top: calc(var(--bar) + 20px); }
 .rd[data-mode="page"] > .is-current { display: flex; animation: rd-in .32s var(--ease); }
 .rd[data-mode="page"] > .rd-card.is-current { display: grid; overflow-y: auto; touch-action: pan-y; }
 .rd[data-mode="page"] .rd-page img {
@@ -311,7 +322,9 @@ body.is-fs .rd[data-mode="page"] > .rd-page { padding: 0; }
   body.cw-reading { --tb: 56px; }
   .rd-bar { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding: 0 14px; }
   .rd-back-t, .rd-bar-end, .rd-title-sep { display: none; }
-  .rd-title { justify-self: end; gap: 8px; }
+  .rd-title { justify-self: stretch; justify-content: flex-end; gap: 8px; overflow: hidden; }
+  .rd-title-n { flex-shrink: 0; }
+  .rd-title-t { min-width: 0; }
   .rd-title-t { font-size: 17px; }
   .rd-title-n { font-size: 10.5px; }
   .rd-toolbar { padding: 0 8px 0 14px; gap: 2px; }

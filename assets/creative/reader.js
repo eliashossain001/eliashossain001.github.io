@@ -18,6 +18,7 @@
   var zinBtn = $('.rd-zoom-in'), zoutBtn = $('.rd-zoom-out');
   var modeBtns = $$('.rd-modes button'), thumbBtns = $$('.rd-strip button');
   var KEY = 'cw-reader:' + slug;
+  var COVER = body.hasAttribute('data-cover');   // a dedicated cover sits before page 1 (slide 0) and is not counted
   var mode = null, cur = 1;
 
   var store = {
@@ -30,12 +31,13 @@
 
   function isPage(i) { return i >= 1 && i <= N; }
   function imgOf(i) { return isPage(i) ? slides[i].querySelector('img') : null; }
-  function first() { return mode === 'page' ? 1 : 0; }
+  function first() { return mode === 'page' && !COVER ? 1 : 0; }
   function clampSlide(i) { return Math.max(first(), Math.min(END, i)); }
 
   /* ------------------------------------------------------ status/progress */
   function update(announce) {
-    countEl.textContent = cur === END ? 'End' : cur === 0 ? 'Title' : cur + ' / ' + N;
+    var zero = COVER ? 'Cover' : 'Title';
+    countEl.textContent = cur === END ? 'End' : cur === 0 ? zero : cur + ' / ' + N;
     var pct = cur >= END ? 100 : 100 * Math.max(0, cur) / N;
     fill.style.width = pct + '%';
     var p = Math.max(1, Math.min(N, cur));
@@ -44,7 +46,7 @@
     prevBtn.disabled = cur <= first();
     nextBtn.disabled = cur >= END;
     thumbBtns.forEach(function (b) { b.setAttribute('aria-current', String(+b.dataset.go === cur)); });
-    if (announce) live.textContent = cur === END ? 'End of chapter' : cur === 0 ? 'Title' : 'Page ' + cur + ' of ' + N;
+    if (announce) live.textContent = cur === END ? 'End of chapter' : cur === 0 ? zero : 'Page ' + cur + ' of ' + N;
     if (mode === 'page') {
       try { history.replaceState(null, '', isPage(cur) ? '#page-' + cur : cur === END ? '#end' : location.pathname); } catch (e) { }
     }
@@ -132,7 +134,7 @@
     if (m === 'page') {
       watchScroll(false);
       window.scrollTo(0, 0);
-      cur = Math.max(1, keep);
+      cur = Math.max(first(), keep);
       show(cur, !byUser);
     } else {
       resetZoom();
@@ -392,7 +394,7 @@
 
   /* -------------------------------------------------- end card buttons --- */
   $('.rd-begin').addEventListener('click', function () { go(1); });
-  $('.rd-again').addEventListener('click', function () { go(1); });
+  $('.rd-again').addEventListener('click', function () { go(first()); });
   $('.rd-share').addEventListener('click', function () {
     var url = location.origin + location.pathname;
     var data = { title: body.dataset.title, text: body.dataset.shareText, url: url };
@@ -412,7 +414,7 @@
   });
 
   /* ---------------------------------------------------------------- boot --- */
-  var m = /^#page-(\d+)$/.exec(location.hash), start = 1, resumed = false;
+  var m = /^#page-(\d+)$/.exec(location.hash), start = COVER ? 0 : 1, resumed = false;
   if (m) start = Math.max(1, Math.min(N, +m[1]));
   else if (location.hash === '#end') start = END;
   else if (saved.slide > 1 && saved.slide < END) { start = saved.slide; resumed = true; }
@@ -420,5 +422,5 @@
   if (startMode === 'scroll' && !m && !resumed && location.hash !== '#end') start = 0;   // scroll view opens on the title
   cur = start;
   setMode(startMode, false);
-  if (resumed) showToast('Resumed at page ' + start + '.', 'Start over', function () { go(1); });
+  if (resumed) showToast('Resumed at page ' + start + '.', 'Start over', function () { go(first()); });
 })();

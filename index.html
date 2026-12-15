@@ -2363,13 +2363,14 @@
   .ra .v { margin-left: .2rem; font-size: .84em; font-weight: 700; color: var(--ink); white-space: nowrap; }
   .ra a { text-decoration: underline; text-underline-offset: 2px; }
   /* Research areas: one line per theme, papers as chips */
-  .ra3 { margin: 6px 0 26px; padding-left: 1.3em; }
+  .ra3 { margin: 6px 0 26px; padding-left: 1.3em; font-size: .9em; }
+  .ra3 .it { white-space: nowrap; }
   .ra3 li { margin: 0 0 9px; line-height: 1.6; }
   .ra3 li::marker { color: var(--ink); }
   .ra3 a { color: var(--accent-ink); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset: 3px; }
   .ra3 a:hover { text-decoration-color: var(--accent); }
-  .ra3 .v { font-size: .78rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
-  .ra3 .dot { color: var(--ink-soft); margin: 0 3px; }
+  .ra3 .v { font-size: .72rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .ra3 .dot { color: var(--ink-soft); margin: 0 1px; }
   .ann-ic { width: 17px; height: 17px; vertical-align: -3px; margin-right: 6px; fill: currentColor; }
   .ra2 { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 9px 14px; margin: 4px 0 28px; align-items: start; }
   .ra2 .h { font-weight: 600; font-size: .95rem; line-height: 1.35; padding-top: 4px; }
@@ -2604,11 +2605,12 @@
     <div class="df-main">
       <p>I&rsquo;m a Ph.D. candidate at the University of Central Florida, advised by <a href="https://www.cecs.ucf.edu/faculty/niloofar-yousefi/" target="_blank" rel="noopener">Dr. Niloofar Yousefi</a> in the Complex Adaptive Systems Lab, with three years of industry ML experience before my Ph.D. <span class="thesis">I build inference-time methods that make deployed <a href="#publications">LLMs, LLM judges, and agents</a> reliable without retraining them, and I test when that reliability is real and when it is <a href="/Automatic-Jury-Consensus/">only apparent</a>.</span> My first-author work appears at <strong>NeurIPS 2026</strong> (Main Track), <strong>EACL 2027</strong> (Main Conference), and <strong>Findings of AACL-IJCNLP 2026</strong> (<a href="/nexus/">NEXUS</a>). I also co-authored <a href="https://arxiv.org/abs/2607.21634" target="_blank" rel="noopener">MotifRole-Diff</a> at <strong>AAAI 2027</strong> (Main Track).</p>
       <ul class="ra3">
-        <li><strong>Post-Training &amp; Policy Optimization:</strong> <a href="/poe-steering/">When Policies Cannot Be Retrained</a> <span class="v">(NeurIPS 2026)</span> <span class="dot">&middot;</span> <a href="https://arxiv.org/abs/2607.21634" target="_blank" rel="noopener">MotifRole-Diff</a> <span class="v">(AAAI 2027)</span></li>
-        <li><strong>Uncertainty &amp; Adaptive Decisions:</strong> <a href="/uat-lite/">UAT-LITE</a> <span class="v">(EACL 2027)</span> <span class="dot">&middot;</span> <a href="/medbayes-lite/">MedBayes-Lite</a> <span class="v">(Frontiers 2026)</span> <span class="dot">&middot;</span> <a href="/tas/">Right Knowledge, Wrong Answer</a></li>
-        <li><strong>Agent Safety:</strong> <a href="/nexus/">NEXUS</a> <span class="v">(AACL 2026)</span> <span class="dot">&middot;</span> <a href="/channelguard/">ChannelGuard</a></li>
-        <li><strong>Evaluation &amp; LLM Judges:</strong> <a href="/Automatic-Jury-Consensus/">Agreement Overstates Evidence</a> <span class="dot">&middot;</span> <a href="/mpv/">Multi-Agent Verification</a> <span class="v">(ICLR 2026 W)</span> <span class="dot">&middot;</span> <a href="/look-think/">When Does Extra Compute Help?</a></li>
-        <li><strong>Clinical AI:</strong> <a href="/biogen/">BIOGEN</a> <span class="v">(Frontiers 2026)</span> <span class="dot">&middot;</span> <a href="/carebench/">CareBench</a></li>
+        <li><strong>Post-Training &amp; Policy Optimization:</strong> <span class="it"><a href="/poe-steering/">When Policies Cannot Be Retrained</a> <span class="v">(NeurIPS 2026)</span></span> <span class="dot">&middot;</span> <span class="it"><a href="https://arxiv.org/abs/2607.21634" target="_blank" rel="noopener">MotifRole-Diff</a> <span class="v">(AAAI 2027)</span></span></li>
+        <li><strong>Uncertainty &amp; Adaptive Decisions:</strong> <span class="it"><a href="/uat-lite/">UAT-LITE</a> <span class="v">(EACL 2027)</span></span> <span class="dot">&middot;</span> <span class="it"><a href="/medbayes-lite/">MedBayes-Lite</a> <span class="v">(Frontiers 2026)</span></span></li>
+        <li><strong>Agent Safety:</strong> <span class="it"><a href="/nexus/">NEXUS</a> <span class="v">(AACL 2026)</span></span> <span class="dot">&middot;</span> <span class="it"><a href="/channelguard/">ChannelGuard</a></span></li>
+        <li><strong>Evaluation &amp; LLM Judges:</strong> <span class="it"><a href="/Automatic-Jury-Consensus/">Agreement Overstates Evidence</a></span> <span class="dot">&middot;</span> <span class="it"><a href="/mpv/">Multi-Agent Verification</a> <span class="v">(ICLR 2026 W)</span></span></li>
+        <li><strong>Failure Diagnostics:</strong> <span class="it"><a href="/tas/">Right Knowledge, Wrong Answer</a></span> <span class="dot">&middot;</span> <span class="it"><a href="/look-think/">When Does Extra Compute Help?</a></span></li>
+        <li><strong>Clinical AI:</strong> <span class="it"><a href="/biogen/">BIOGEN</a> <span class="v">(Frontiers 2026)</span></span> <span class="dot">&middot;</span> <span class="it"><a href="/carebench/">CareBench</a></span></li>
       </ul>
 
       <div class="ann"><svg class="ann-ic" viewBox="0 0 576 512" aria-hidden="true"><path d="M544 32c17.7 0 32 14.3 32 32v384c0 17.7-14.3 32-32 32s-32-14.3-32-32V64c0-17.7 14.3-32 32-32zM480 92v328l-81.6-40.8C352 356 300.6 344 249 344h-9v96c0 17.7-14.3 32-32 32h-64c-17.7 0-32-14.3-32-32v-96C50.1 344 0 293.9 0 232s50.1-112 112-112h137c51.6 0 103-12 149.4-35.2L480 44v48z"/></svg>Ph.D. candidate (expected May 2028) &middot; actively seeking <strong>Summer 2027 research internships</strong> in reliable LLMs, LLM evaluation, and agent safety. Please <a href="mailto:mdelias.hossain@ucf.edu?subject=Research%20internship">reach out</a> if you have an opening.</div>
